@@ -1,0 +1,11 @@
+const demo=[
+{username_masked:"@user****123",category:"Harassment",summary:"Komentar berulang yang menyerang anggota komunitas.",created_at:"2026-12-05",status:"Dalam Peninjauan"},
+{username_masked:"@toxic****88",category:"Spam",summary:"Posting berulang dengan pola spam.",created_at:"2026-12-03",status:"Dilaporkan"},
+{username_masked:"@account****7",category:"Cyberbullying",summary:"Konten yang ditujukan untuk mempermalukan pengguna lain.",created_at:"2026-11-29",status:"Terselesaikan"}];
+let data=demo;
+async function load(){if(window.db){const {data:d,error}=await db.from("reports").select("username_masked,category,summary,created_at,status").in("status",["Dilaporkan","Terselesaikan"]).order("created_at",{ascending:false});if(!error&&d)data=d;}render();}
+function render(){const q=document.querySelector("#q").value.toLowerCase(),c=document.querySelector("#cat").value,s=document.querySelector("#st").value;const rows=data.filter(x=>(!q||(x.username_masked+" "+x.summary).toLowerCase().includes(q))&&(!c||x.category===c)&&(!s||x.status===s));document.querySelector("#rows").innerHTML=rows.length?rows.map(x=>`<tr><td><b>${esc(x.username_masked)}</b></td><td><span class="tag">${esc(x.category)}</span></td><td>${esc(x.summary)}</td><td>${new Date(x.created_at).toLocaleDateString("id-ID")}</td><td><span class="status">${esc(x.status)}</span></td></tr>`).join(""):`<tr><td colspan="5" class="empty">Tidak ada hasil.</td></tr>`;total.textContent=data.length;review.textContent=data.filter(x=>x.status==="Dalam Peninjauan").length;reported.textContent=data.filter(x=>x.status==="Dilaporkan").length;resolved.textContent=data.filter(x=>x.status==="Terselesaikan").length;}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+["q","cat","st"].forEach(id=>document.querySelector("#"+id).addEventListener("input",render));
+let db=null;if(window.SUPABASE_URL&&!window.SUPABASE_URL.startsWith("PASTE_")&&window.supabase){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);}
+load();

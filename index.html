@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community Moderation Archive</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span>CM</span><b>Community Moderation</b></a><nav><a class="active" href="index.html">Dashboard</a><a href="report.html">Kirim Laporan</a><a href="admin.html">Admin</a></nav></header>
+<main class="wrap">
+<section class="hero"><div><small>PUBLIC MODERATION ARCHIVE</small><h1>Community Moderation</h1><p>Arsip transparansi laporan perilaku yang diduga melanggar aturan komunitas. Status laporan dapat berubah setelah peninjauan.</p></div><div class="bigstat"><b id="total">0</b><span>catatan publik</span></div></section>
+<section class="stats"><div><span>Dalam peninjauan</span><b id="review">0</b></div><div><span>Dilaporkan</span><b id="reported">0</b></div><div><span>Terselesaikan</span><b id="resolved">0</b></div></section>
+<section class="panel"><div class="toolbar"><input id="q" placeholder="Cari akun tersamarkan atau ringkasan..."><select id="cat"><option value="">Semua kategori</option><option>Harassment</option><option>Spam</option><option>Hate Speech</option><option>Cyberbullying</option><option>Lainnya</option></select><select id="st"><option value="">Semua status</option><option>Dalam Peninjauan</option><option>Dilaporkan</option><option>Terselesaikan</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Akun</th><th>Kategori</th><th>Ringkasan</th><th>Tanggal</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Gunakan hanya data yang diperlukan untuk moderasi. Jangan mempublikasikan data pribadi, doxxing, atau ajakan menyerang akun.</p></section>
+</main><footer>Community Moderation Archive · V2</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
